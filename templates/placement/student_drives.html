@@ -1,0 +1,119 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Available Placement Drives
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Available Placement Drives</h2>
+
+        <a href="{{ url_for('student.dashboard') }}"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if selected %}
+
+        <div class="alert alert-success">
+            <h5>Congratulations!</h5>
+            You have already been selected for a placement.
+            You cannot apply for another drive.
+        </div>
+
+    {% elif not eligible %}
+
+        <div class="alert alert-warning">
+            Placement drives are available only for students
+            in semester 7 and 8.
+            <br>
+            Your current semester:
+            {{ student.semester or "Not available" }}
+        </div>
+
+    {% else %}
+
+        {% if drives %}
+
+            <div class="row">
+
+                {% for drive in drives %}
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">
+                                {{ drive.company_name }}
+                            </h5>
+                        </div>
+
+                        <div class="card-body">
+
+                            <h5>{{ drive.job_role }}</h5>
+
+                            <p>
+                                <strong>Package:</strong>
+                                {{ drive.package or "Not specified" }}
+                            </p>
+
+                            <p>
+                                <strong>Eligible Semesters:</strong>
+                                {{ drive.eligible_semesters }}
+                            </p>
+
+                            <p>
+                                <strong>Required Skills:</strong>
+                                {{ drive.required_skills or "Not specified" }}
+                            </p>
+
+                            <p>
+                                <strong>Job Description:</strong>
+                                {{ drive.job_description or "Not specified" }}
+                            </p>
+
+                            <p>
+                                <strong>Registration Deadline:</strong>
+                                {{ drive.registration_deadline.strftime("%d-%m-%Y %I:%M %p") }}
+                            </p>
+
+                            <form method="POST"
+                                  action="{{ url_for('placement.apply_for_drive', drive_id=drive.id) }}">
+
+                                <button type="submit"
+                                        class="btn btn-success w-100">
+                                    Apply Now
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="alert alert-info">
+                No placement drives are currently available
+                for your semester.
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Attendance
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Edit Attendance</h2>
+
+    <a
+        href="{{ url_for('attendance.view_attendance', id=attendance.id) }}"
+        class="btn btn-secondary">
+
+        ← Back to Attendance
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <!-- Student -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Student
+                </label>
+
+                <select
+                    name="student_id"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        Select Student
+                    </option>
+
+                    {% for student in students %}
+
+                    <option
+                        value="{{ student.id }}"
+                        {% if attendance.student_id == student.id %}
+                        selected
+                        {% endif %}>
+
+                        {{ student.student_id }} - {{ student.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Date -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    name="date"
+                    class="form-control"
+                    value="{{ attendance.date }}"
+                    required>
+
+            </div>
+
+
+            <!-- Status -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Status
+                </label>
+
+                <select
+                    name="status"
+                    class="form-select"
+                    required>
+
+                    <option
+                        value="Present"
+                        {% if attendance.status == "Present" %}
+                        selected
+                        {% endif %}>
+
+                        Present
+
+                    </option>
+
+                    <option
+                        value="Absent"
+                        {% if attendance.status == "Absent" %}
+                        selected
+                        {% endif %}>
+
+                        Absent
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Remarks -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Remarks
+                </label>
+
+                <textarea
+                    name="remarks"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Optional remarks">{{ attendance.remarks or "" }}</textarea>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Update Attendance
+
+            </button>
+
+
+            <a
+                href="{{ url_for('attendance.view_attendance', id=attendance.id) }}"
+                class="btn btn-secondary ms-2">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

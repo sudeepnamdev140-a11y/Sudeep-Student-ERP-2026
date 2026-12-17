@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}
+Hostel Rooms
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Hostel Rooms
+    </h2>
+
+    <div>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-secondary">
+
+            ← Back to Dashboard
+
+        </a>
+
+        <a
+            href="{{ url_for('hostel.add_room') }}"
+            class="btn btn-primary ms-2">
+
+            Add Hostel Room
+
+        </a>
+
+    </div>
+
+</div>
+
+
+{% if rooms %}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-primary">
+
+            <tr>
+
+                <th>Room Number</th>
+
+                <th>Block</th>
+
+                <th>Capacity</th>
+
+                <th>Occupied</th>
+
+                <th>Available</th>
+
+                <th>Allocated Student</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for room in rooms %}
+
+            <tr>
+
+                <td>
+                    {{ room.room_number }}
+                </td>
+
+
+                <td>
+                    {{ room.block }}
+                </td>
+
+
+                <td>
+                    {{ room.capacity }}
+                </td>
+
+
+                <td>
+                    {{ room.occupied }}
+                </td>
+
+
+                <td>
+                    {{ room.capacity - room.occupied }}
+                </td>
+
+
+                <td>
+
+                    {% if room.student %}
+
+                        <strong>
+                            {{ room.student.name }}
+                        </strong>
+
+                        <br>
+
+                        <small class="text-muted">
+                            {{ room.student.student_id }}
+                        </small>
+
+                    {% else %}
+
+                        <span class="text-muted">
+                            No student allocated
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+
+                <td>
+
+                    <a
+                        href="{{ url_for('hostel.view_room', id=room.id) }}"
+                        class="btn btn-info btn-sm">
+
+                        View
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('hostel.edit_room', id=room.id) }}"
+                        class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('hostel.delete_room', id=room.id) }}"
+                        style="display:inline;">
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger btn-sm delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+
+    No hostel rooms found.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,142 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Placement Drive{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Create Placement Drive</h2>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Company and Job Details</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Company Name</label>
+                    <input type="text"
+                           name="company_name"
+                           class="form-control"
+                           placeholder="Enter company name"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Job Role</label>
+                    <input type="text"
+                           name="job_role"
+                           class="form-control"
+                           placeholder="Example: Python Developer"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Job Description</label>
+                    <textarea name="job_description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter job description"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Required Skills</label>
+                    <textarea name="required_skills"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Python, SQL, Flask, DSA"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Package / CTC</label>
+                    <input type="text"
+                           name="package"
+                           class="form-control"
+                           placeholder="Example: 4 LPA">
+                </div>
+
+                <hr>
+
+                <h5>Student Eligibility</h5>
+
+                <div class="form-check mb-2">
+                    <input type="checkbox"
+                           name="eligible_semesters"
+                           value="7"
+                           class="form-check-input"
+                           id="semester7">
+
+                    <label class="form-check-label"
+                           for="semester7">
+                        7th Semester
+                    </label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input type="checkbox"
+                           name="eligible_semesters"
+                           value="8"
+                           class="form-check-input"
+                           id="semester8">
+
+                    <label class="form-check-label"
+                           for="semester8">
+                        8th Semester
+                    </label>
+                </div>
+
+                <hr>
+
+                <h5>Registration Schedule</h5>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Registration Opening Date and Time
+                    </label>
+
+                    <input type="datetime-local"
+                           name="registration_start"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Registration Deadline
+                    </label>
+
+                    <input type="datetime-local"
+                           name="registration_deadline"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="alert alert-info">
+                    Registration dates and times are handled in Indian Standard Time (IST).
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Create Placement Drive
+                </button>
+
+                <a href="{{ url_for('placement.admin_drives') }}"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}
+Add Admission
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h2 class="mb-4">
+                    Add Admission
+                </h2>
+
+
+                <form method="POST">
+
+                    <!-- ADMISSION NUMBER -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Admission Number
+                        </label>
+
+                        <input
+                            type="text"
+                            name="admission_number"
+                            class="form-control"
+                            placeholder="Enter admission number"
+                            required>
+
+                    </div>
+
+
+                    <!-- STUDENT -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Student
+                        </label>
+
+                        <select
+                            name="student_id"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Student
+                            </option>
+
+                            {% for student in students %}
+
+                            <option
+                                value="{{ student.id }}">
+
+                                {{ student.student_id }}
+                                - 
+                                {{ student.name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ADMISSION DATE -->
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Admission Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="admission_date"
+                            class="form-control">
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            Status
+                        </label>
+
+                        <select
+                            name="status"
+                            class="form-select"
+                            required>
+
+                            <option value="">
+                                Select Status
+                            </option>
+
+                            <option value="Approved">
+                                Approved
+                            </option>
+
+                            <option value="Pending">
+                                Pending
+                            </option>
+
+                            <option value="Rejected">
+                                Rejected
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        Create Admission
+
+                    </button>
+
+
+                    <a
+                        href="/admissions/"
+                        class="btn btn-secondary ms-2">
+
+                        Cancel
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Admission
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Edit Admission</h2>
+
+    <a
+        href="{{ url_for('admission.view_admission', id=admission.id) }}"
+        class="btn btn-secondary">
+
+        ← Back to Admission
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <!-- ADMISSION NUMBER -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Admission Number
+                </label>
+
+                <input
+                    type="text"
+                    name="admission_number"
+                    class="form-control"
+                    value="{{ admission.admission_number }}"
+                    required>
+
+            </div>
+
+
+            <!-- STUDENT -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Student
+                </label>
+
+                <select
+                    name="student_id"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        Select Student
+                    </option>
+
+                    {% for student in students %}
+
+                    <option
+                        value="{{ student.id }}"
+                        {% if admission.student_id == student.id %}
+                        selected
+                        {% endif %}>
+
+                        {{ student.student_id }}
+                        -
+                        {{ student.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- ADMISSION DATE -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Admission Date
+                </label>
+
+                <input
+                    type="date"
+                    name="admission_date"
+                    class="form-control"
+                    value="{{ admission.admission_date or '' }}">
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Status
+                </label>
+
+                <select
+                    name="status"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        Select Status
+                    </option>
+
+                    <option
+                        value="Approved"
+                        {% if admission.status == "Approved" %}
+                        selected
+                        {% endif %}>
+
+                        Approved
+
+                    </option>
+
+                    <option
+                        value="Pending"
+                        {% if admission.status == "Pending" %}
+                        selected
+                        {% endif %}>
+
+                        Pending
+
+                    </option>
+
+                    <option
+                        value="Rejected"
+                        {% if admission.status == "Rejected" %}
+                        selected
+                        {% endif %}>
+
+                        Rejected
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Update Admission
+
+            </button>
+
+
+            <a
+                href="{{ url_for('admission.view_admission', id=admission.id) }}"
+                class="btn btn-secondary ms-2">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

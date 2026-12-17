@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}
+Fee Details
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Fee Details</h2>
+
+    <a
+        href="{{ url_for('fee.list_fees') }}"
+        class="btn btn-secondary">
+
+        ← Back to Fees
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            {{ fee.fee_type }}
+        </h4>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Student ID:
+                </strong>
+
+                <br>
+
+                {{ fee.student.student_id }}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Student Name:
+                </strong>
+
+                <br>
+
+                {{ fee.student.name }}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Fee Type:
+                </strong>
+
+                <br>
+
+                {{ fee.fee_type }}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Total Amount:
+                </strong>
+
+                <br>
+
+                ₹{{ "%.2f"|format(fee.amount) }}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Paid Amount:
+                </strong>
+
+                <br>
+
+                ₹{{ "%.2f"|format(fee.paid_amount) }}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Remaining Amount:
+                </strong>
+
+                <br>
+
+                ₹{{ "%.2f"|format(fee.amount - fee.paid_amount) }}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Status:
+                </strong>
+
+                <br>
+
+                {% if fee.status == "Paid" %}
+
+                <span class="badge bg-success">
+                    Paid
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-warning text-dark">
+                    Pending
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <div class="mt-3">
+
+            <a
+                href="{{ url_for('fee.edit_fee', id=fee.id) }}"
+                class="btn btn-warning">
+
+                Edit Fee
+
+            </a>
+
+
+            <a
+                href="{{ url_for('fee.list_fees') }}"
+                class="btn btn-secondary ms-2">
+
+                ← Back to Fees
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

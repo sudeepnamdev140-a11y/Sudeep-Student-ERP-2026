@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-3">
+
+        <a href="{{ url_for('course.list_courses') }}"
+           class="btn btn-outline-secondary">
+            ← Back to Course Management
+        </a>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h4 class="mb-0">Add New Course</h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if departments %}
+
+                    <form method="POST">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Course Name
+                            </label>
+
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   placeholder="Example: B.Tech Computer Science"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Course Code
+                            </label>
+
+                            <input type="text"
+                                   name="code"
+                                   class="form-control"
+                                   placeholder="Example: BTCS"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Course Duration (Years)
+                            </label>
+
+                            <input type="number"
+                                   name="duration"
+                                   class="form-control"
+                                   min="1"
+                                   max="10"
+                                   value="4"
+                                   required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Select Department
+                            </label>
+
+                            <select name="department_id"
+                                    class="form-select"
+                                    required>
+
+                                <option value="">
+                                    -- Select Department --
+                                </option>
+
+                                {% for department in departments %}
+
+                                <option value="{{ department.id }}">
+                                    {{ department.name }} ({{ department.code }})
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Save Course
+                        </button>
+
+                        <a href="{{ url_for('course.list_courses') }}"
+                           class="btn btn-secondary">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                    {% else %}
+
+                    <div class="alert alert-warning">
+
+                        No departments found.
+
+                        Please create a department before adding courses.
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

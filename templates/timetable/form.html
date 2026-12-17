@@ -1,0 +1,286 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{% if timetable %}Edit Timetable{% else %}Add Timetable{% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            {% if timetable %}
+                Edit Faculty Timetable
+            {% else %}
+                Add Faculty Timetable
+            {% endif %}
+        </h2>
+
+        <a href="{{ url_for('timetable.list_timetables') }}"
+           class="btn btn-secondary">
+            Back to Timetables
+        </a>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h5 class="mb-0">
+                {% if timetable %}
+                    Update Timetable Details
+                {% else %}
+                    Timetable Details
+                {% endif %}
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <!-- FACULTY -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Select Faculty
+                    </label>
+
+                    <select name="faculty_id"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            -- Select Faculty --
+                        </option>
+
+                        {% for faculty in faculties %}
+
+                        <option value="{{ faculty.id }}"
+                            {% if timetable and timetable.faculty_id == faculty.id %}selected{% endif %}>
+
+                            {{ faculty.name }} - {{ faculty.department.name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Subject
+                    </label>
+
+                    <input type="text"
+                           name="subject"
+                           class="form-control"
+                           placeholder="Enter subject name"
+                           value="{{ timetable.subject if timetable else '' }}"
+                           required>
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Department
+                    </label>
+
+                    <select name="department_id"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            -- Select Department --
+                        </option>
+
+                        {% for department in departments %}
+
+                        <option value="{{ department.id }}"
+                            {% if timetable and timetable.department_id == department.id %}selected{% endif %}>
+
+                            {{ department.name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- SEMESTER -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Semester
+                    </label>
+
+                    <select name="semester"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            -- Select Semester --
+                        </option>
+
+                        {% for semester in range(1, 9) %}
+
+                        <option value="{{ semester }}"
+                            {% if timetable and timetable.semester == semester %}selected{% endif %}>
+
+                            Semester {{ semester }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- DAY -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Day
+                    </label>
+
+                    <select name="day"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            -- Select Day --
+                        </option>
+
+                        {% for day in days %}
+
+                        <option value="{{ day }}"
+                            {% if timetable and timetable.day == day %}selected{% endif %}>
+
+                            {{ day }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- START TIME -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Start Time
+                    </label>
+
+                    <input type="time"
+                           name="start_time"
+                           class="form-control"
+                           value="{{ timetable.start_time.strftime('%H:%M') if timetable else '' }}"
+                           required>
+
+                </div>
+
+
+                <!-- END TIME -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        End Time
+                    </label>
+
+                    <input type="time"
+                           name="end_time"
+                           class="form-control"
+                           value="{{ timetable.end_time.strftime('%H:%M') if timetable else '' }}"
+                           required>
+
+                </div>
+
+
+                <!-- CLASSROOM -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Classroom
+                    </label>
+
+                    <input type="text"
+                           name="classroom"
+                           class="form-control"
+                           placeholder="Example: Room 101"
+                           value="{{ timetable.classroom if timetable else '' }}"
+                           required>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                {% if timetable %}
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Update Timetable
+                    </button>
+
+                {% else %}
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        Save Timetable
+                    </button>
+
+                {% endif %}
+
+                <a href="{{ url_for('timetable.list_timetables') }}"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

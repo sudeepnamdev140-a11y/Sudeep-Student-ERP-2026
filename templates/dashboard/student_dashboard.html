@@ -1,0 +1,1556 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+.student-portal {
+    color: #263247;
+    padding-bottom: 90px;
+}
+
+/* WELCOME BANNER */
+
+.student-portal .welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #172d59, #315eaa, #6488d1);
+    color: white;
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 25px rgba(30, 60, 120, 0.18);
+}
+
+.student-portal .welcome-banner h2 {
+    font-weight: 800;
+}
+
+.student-portal .welcome-decoration {
+    position: absolute;
+    right: 35px;
+    top: 5px;
+    font-size: 110px;
+    opacity: 0.13;
+}
+
+/* QUICK ACCESS */
+
+.student-portal .quick-heading {
+    font-size: 23px;
+    font-weight: 800;
+    color: #243b73;
+}
+
+.student-portal .quick-card {
+    display: block;
+    height: 100%;
+    padding: 23px 15px;
+    text-decoration: none;
+    color: #263247;
+    background: white;
+    border: 1px solid #e8edf6;
+    border-radius: 17px;
+    box-shadow: 0 4px 15px rgba(30, 50, 90, 0.06);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.student-portal .quick-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(30, 50, 90, 0.13);
+    border-color: #9bb5e8;
+    color: #243b73;
+}
+
+.student-portal .quick-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    font-size: 29px;
+    margin: 0 auto 14px;
+}
+
+.student-portal .quick-card h6 {
+    font-size: 15px;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.student-portal .quick-card small {
+    font-size: 12px;
+}
+
+/* QUICK CARD COLORS */
+
+.student-portal .icon-blue {
+    background: #e7efff;
+}
+
+.student-portal .icon-green {
+    background: #e4f8ed;
+}
+
+.student-portal .icon-orange {
+    background: #fff0df;
+}
+
+.student-portal .icon-purple {
+    background: #f0eaff;
+}
+
+.student-portal .icon-red {
+    background: #ffe9e9;
+}
+
+.student-portal .icon-cyan {
+    background: #e2f8fc;
+}
+
+.student-portal .icon-yellow {
+    background: #fff6d9;
+}
+
+.student-portal .icon-pink {
+    background: #ffe8f2;
+}
+
+/* DETAIL SECTIONS */
+
+.student-portal .section-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 14px rgba(30, 50, 90, 0.05);
+}
+
+.student-portal .section-heading {
+    font-size: 20px;
+    font-weight: 750;
+    margin-bottom: 20px;
+    color: #243b73;
+}
+
+.student-portal .profile-item {
+    background: #f6f8fd;
+    border-radius: 11px;
+    padding: 15px;
+    height: 100%;
+}
+
+.student-portal .profile-item small {
+    display: block;
+    color: #778198;
+    margin-bottom: 6px;
+}
+
+.student-portal .profile-item strong {
+    overflow-wrap: anywhere;
+}
+
+.student-portal .overview-card {
+    border: none;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(30, 50, 90, 0.05);
+}
+
+.student-portal .overview-card h3 {
+    font-weight: 750;
+    margin-top: 10px;
+}
+
+.student-portal .table {
+    vertical-align: middle;
+}
+
+.student-portal .table thead th {
+    white-space: nowrap;
+}
+
+.student-portal .empty-message {
+    background: #f5f8fd;
+    border-radius: 10px;
+    padding: 16px;
+    color: #65718a;
+}
+
+/* BACK BUTTON */
+
+.student-portal .back-button {
+    border-radius: 10px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* CHATBOT */
+
+.student-portal .chat-toggle {
+    position: fixed;
+    right: 25px;
+    bottom: 22px;
+    z-index: 1050;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 20px;
+    background: linear-gradient(120deg, #243b73, #4778c7);
+    color: white;
+    font-weight: 650;
+    box-shadow: 0 5px 18px rgba(30, 50, 90, 0.25);
+}
+
+.student-portal .chat-panel {
+    display: none;
+    position: fixed;
+    right: 25px;
+    bottom: 85px;
+    width: 350px;
+    max-width: calc(100vw - 30px);
+    height: 460px;
+    max-height: calc(100vh - 120px);
+    z-index: 1051;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(20, 35, 65, 0.22);
+}
+
+.student-portal .chat-header {
+    background: #243b73;
+    color: white;
+    padding: 15px;
+}
+
+.student-portal .chat-messages {
+    height: 325px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f6f8fc;
+}
+
+.student-portal .chat-message {
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 6px rgba(20, 35, 65, 0.05);
+}
+
+.student-portal .chat-input-area {
+    padding: 10px;
+    border-top: 1px solid #e9edf4;
+}
+
+@media (max-width: 576px) {
+    .student-portal .welcome-banner {
+        padding: 24px;
+    }
+
+    .student-portal .welcome-decoration {
+        right: 10px;
+        font-size: 75px;
+    }
+
+    .student-portal .section-card {
+        padding: 16px;
+    }
+
+    .student-portal .chat-panel {
+        right: 15px;
+        bottom: 80px;
+    }
+}
+</style>
+
+
+<div class="student-portal">
+
+{% if student %}
+
+
+<!-- ================================= -->
+<!-- MAIN DASHBOARD HOME -->
+<!-- ================================= -->
+
+<div id="dashboardHome">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="welcome-banner">
+
+        <div class="welcome-decoration">🎓</div>
+
+        <div class="position-relative">
+
+            <p class="mb-2 opacity-75">
+                ✨ YOUR CAMPUS. YOUR JOURNEY.
+            </p>
+
+            <h2>
+                Welcome, {{ student.name }}!
+            </h2>
+
+            <p class="mb-3">
+                Learn • Explore • Achieve • Grow
+            </p>
+
+            <span class="badge bg-light text-primary p-2">
+                Student ID: {{ student.student_id }}
+            </span>
+
+            <p class="mt-3 mb-0 small opacity-75">
+                Everything you need for your college journey,
+                just one click away.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="text-center mb-4">
+
+        <h3 class="quick-heading">
+            🚀 Quick Access
+        </h3>
+
+        <p class="text-muted">
+            Choose a section to explore your student information.
+        </p>
+
+    </div>
+
+
+    <div class="row g-3">
+
+        <!-- PROFILE -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="profileSection">
+
+                <div class="quick-icon icon-blue">👤</div>
+
+                <h6>My Profile</h6>
+
+                <small class="text-muted">
+                    Personal details
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- ATTENDANCE -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="attendanceSection">
+
+                <div class="quick-icon icon-green">📊</div>
+
+                <h6>Attendance</h6>
+
+                <small class="text-muted">
+                    Attendance records
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- FEES -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="feesSection">
+
+                <div class="quick-icon icon-orange">💳</div>
+
+                <h6>My Fees</h6>
+
+                <small class="text-muted">
+                    Payment information
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="resultsSection">
+
+                <div class="quick-icon icon-purple">🎓</div>
+
+                <h6>Results</h6>
+
+                <small class="text-muted">
+                    Exam performance
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- COMPLAINTS -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="complaintsSection">
+
+                <div class="quick-icon icon-red">📢</div>
+
+                <h6>Complaints</h6>
+
+                <small class="text-muted">
+                    Submit and track
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- PLACEMENTS -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="placementsSection">
+
+                <div class="quick-icon icon-cyan">💼</div>
+
+                <h6>Placements</h6>
+
+                <small class="text-muted">
+                    Career opportunities
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- SCHOLARSHIPS -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="scholarshipsSection">
+
+                <div class="quick-icon icon-yellow">🏆</div>
+
+                <h6>Scholarships</h6>
+
+                <small class="text-muted">
+                    Financial assistance
+                </small>
+
+            </a>
+
+        </div>
+
+
+        <!-- HOSTEL -->
+
+        <div class="col-6 col-md-3">
+
+            <a class="quick-card text-center"
+               href="#"
+               data-section="hostelSection">
+
+                <div class="quick-icon icon-pink">🏠</div>
+
+                <h6>Hostel</h6>
+
+                <small class="text-muted">
+                    Room information
+                </small>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- DETAIL VIEW -->
+<!-- ================================= -->
+
+<div id="detailView" style="display:none;">
+
+    <button
+        type="button"
+        class="btn btn-outline-primary back-button"
+        id="backToDashboard"
+    >
+        ← Back to Dashboard
+    </button>
+
+
+    <!-- PROFILE SECTION -->
+
+    <div class="detail-section" id="profileSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                👤 My Profile
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Student ID</small>
+                        <strong>{{ student.student_id }}</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Full Name</small>
+                        <strong>{{ student.name }}</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Email</small>
+                        <strong>{{ student.email }}</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Phone</small>
+                        <strong>{{ student.phone or "Not available" }}</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Semester</small>
+                        <strong>{{ student.semester or "Not available" }}</strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Department</small>
+                        <strong>
+                            {% if student.department %}
+                                {{ student.department.name }}
+                            {% else %}
+                                Not assigned
+                            {% endif %}
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="profile-item">
+                        <small>Course</small>
+                        <strong>
+                            {% if student.course %}
+                                {{ student.course.name }}
+                            {% else %}
+                                Not assigned
+                            {% endif %}
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ATTENDANCE SECTION -->
+
+    <div class="detail-section" id="attendanceSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                📊 Attendance Overview
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="overview-card bg-primary bg-opacity-10">
+                        <small class="text-muted">
+                            Attendance Percentage
+                        </small>
+
+                        <h3 class="text-primary">
+                            {{ "%.2f"|format(attendance_percentage) }}%
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="overview-card bg-success bg-opacity-10">
+                        <small class="text-muted">Present Days</small>
+
+                        <h3 class="text-success">
+                            {{
+                                attendance
+                                |selectattr("status", "equalto", "Present")
+                                |list
+                                |length
+                            }}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="overview-card bg-danger bg-opacity-10">
+                        <small class="text-muted">Absent Days</small>
+
+                        <h3 class="text-danger">
+                            {{
+                                attendance
+                                |selectattr("status", "equalto", "Absent")
+                                |list
+                                |length
+                            }}
+                        </h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                📅 Attendance Details
+            </h5>
+
+            {% if attendance %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in attendance %}
+
+                        <tr>
+
+                            <td>{{ record.date }}</td>
+
+                            <td>
+
+                                {% if record.status == "Present" %}
+
+                                    <span class="badge bg-success">
+                                        Present
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        Absent
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>{{ record.remarks or "—" }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+                No attendance records available yet.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- FEES SECTION -->
+
+    <div class="detail-section" id="feesSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                💳 Fee Overview
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="overview-card bg-primary bg-opacity-10">
+                        <small class="text-muted">Total Fees</small>
+
+                        <h3 class="text-primary">
+                            ₹{{ "%.2f"|format(total_fee_amount) }}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="overview-card bg-success bg-opacity-10">
+                        <small class="text-muted">Total Paid</small>
+
+                        <h3 class="text-success">
+                            ₹{{ "%.2f"|format(total_paid_amount) }}
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="overview-card bg-danger bg-opacity-10">
+                        <small class="text-muted">Pending Amount</small>
+
+                        <h3 class="text-danger">
+                            ₹{{ "%.2f"|format(pending_amount) }}
+                        </h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                💰 Fee Payment Details
+            </h5>
+
+            {% if fees %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Fee Type</th>
+                            <th>Total Amount</th>
+                            <th>Paid Amount</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for fee in fees %}
+
+                        <tr>
+
+                            <td>{{ fee.fee_type }}</td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(fee.amount) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(fee.paid_amount) }}
+                            </td>
+
+                            <td>
+
+                                {% if fee.status == "Paid" %}
+
+                                    <span class="badge bg-success">
+                                        Paid
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+                No fee records available yet.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULTS SECTION -->
+
+    <div class="detail-section" id="resultsSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                🎓 My Examination Results
+            </h5>
+
+            {% if examinations %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>Subject</th>
+                            <th>Semester</th>
+                            <th>Marks</th>
+                            <th>Maximum Marks</th>
+                            <th>Percentage</th>
+                            <th>Grade</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for exam in examinations %}
+
+                        <tr>
+
+                            <td>{{ exam.subject }}</td>
+                            <td>{{ exam.semester }}</td>
+                            <td>{{ exam.marks }}</td>
+                            <td>{{ exam.max_marks }}</td>
+
+                            <td>
+                                {{ "%.2f"|format(exam.percentage) }}%
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ exam.grade }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+                No examination records available yet.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT SECTION -->
+
+    <div class="detail-section" id="complaintsSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                📢 Complaints & Applications
+            </h5>
+
+            <p class="text-muted">
+                Raise college-related problems and track your submitted complaints.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="profile-item">
+
+                        <h6>📝 Submit Complaint / Application</h6>
+
+                        <p class="small text-muted">
+                            Report ID card issues, classroom problems,
+                            academic concerns and other difficulties.
+                        </p>
+
+                        <a href="{{ url_for('complaint.submit_complaint') }}"
+                           class="btn btn-primary btn-sm">
+                            Submit Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="profile-item">
+
+                        <h6>📋 Track My Complaints</h6>
+
+                        <p class="small text-muted">
+                            Check complaint status, assigned faculty
+                            and faculty responses.
+                        </p>
+
+                        <a href="{{ url_for('complaint.my_complaints') }}"
+                           class="btn btn-outline-primary btn-sm">
+                            Track Complaints
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PLACEMENT SECTION -->
+
+    <div class="detail-section" id="placementsSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                💼 Placement & Career
+            </h5>
+
+            <p class="text-muted">
+                Explore job opportunities and manage your applications.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="profile-item">
+
+                        <h6>🏢 Placement Drives</h6>
+
+                        <p class="small text-muted">
+                            Explore available companies and job opportunities.
+                        </p>
+
+                        <a href="{{ url_for('placement.student_drives') }}"
+                           class="btn btn-primary btn-sm">
+                            View Drives
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="profile-item">
+
+                        <h6>📄 My Applications</h6>
+
+                        <p class="small text-muted">
+                            Track your placement application status.
+                        </p>
+
+                        <a href="{{ url_for('placement.my_applications') }}"
+                           class="btn btn-success btn-sm">
+                            My Applications
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="profile-item">
+
+                        <h6>🏆 Placement Results</h6>
+
+                        <p class="small text-muted">
+                            Check your published placement results.
+                        </p>
+
+                        <a href="{{ url_for('placement.student_results') }}"
+                           class="btn btn-warning btn-sm">
+                            View Results
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCHOLARSHIP SECTION -->
+
+    <div class="detail-section" id="scholarshipsSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                🏆 Scholarship Management
+            </h5>
+
+            <p class="text-muted">
+                Explore scholarship opportunities and track your applications.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <div class="profile-item">
+
+                        <h6>🎓 Available Scholarships</h6>
+
+                        <p class="small text-muted">
+                            Check eligibility and apply for available scholarships.
+                        </p>
+
+                        <a href="{{ url_for('scholarship.student_scholarships') }}"
+                           class="btn btn-success btn-sm">
+                            View Scholarships
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="profile-item">
+
+                        <h6>📑 My Scholarship Applications</h6>
+
+                        <p class="small text-muted">
+                            Check whether your applications are pending,
+                            approved or rejected.
+                        </p>
+
+                        <a href="{{ url_for('scholarship.my_applications') }}"
+                           class="btn btn-outline-success btn-sm">
+                            Track Applications
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HOSTEL SECTION -->
+
+    <div class="detail-section" id="hostelSection"
+         style="display:none;">
+
+        <div class="section-card">
+
+            <h5 class="section-heading">
+                🏠 My Hostel Information
+            </h5>
+
+            {% if hostel_room %}
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <div class="profile-item">
+                        <small>Room Number</small>
+                        <strong>{{ hostel_room.room_number }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="profile-item">
+                        <small>Block</small>
+                        <strong>{{ hostel_room.block }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="profile-item">
+                        <small>Room Capacity</small>
+                        <strong>{{ hostel_room.capacity }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+                No hostel room has been allocated to you.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- FLOATING AI CHATBOT -->
+<!-- ================================= -->
+
+<button
+    type="button"
+    id="chatToggle"
+    class="chat-toggle"
+>
+    🤖 Ask AI Assistant
+</button>
+
+
+<div class="chat-panel" id="chatPanel">
+
+    <div class="chat-header d-flex justify-content-between align-items-center">
+
+        <div>
+            <strong>AI Student Assistant</strong>
+            <div>
+                <small>Powered by Ollama - Llama 3.2</small>
+            </div>
+        </div>
+
+        <button
+            type="button"
+            id="closeChat"
+            class="btn btn-sm btn-light"
+        >
+            ✕
+        </button>
+
+    </div>
+
+
+    <div class="chat-messages" id="chatMessages">
+
+        <div class="chat-message">
+
+            <strong class="text-primary">
+                AI Assistant
+            </strong>
+
+            <div class="mt-1">
+                Hello! How can I help you today?
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="chat-input-area">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                id="chatInput"
+                class="form-control"
+                placeholder="Ask your question..."
+                maxlength="1000"
+                autocomplete="off"
+            >
+
+            <button
+                type="button"
+                id="sendChatButton"
+                class="btn btn-primary"
+            >
+                Send
+            </button>
+
+        </div>
+
+        <div
+            id="chatLoading"
+            class="small text-muted mt-2"
+            style="display:none;"
+        >
+            AI is thinking... Please wait.
+        </div>
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<div class="alert alert-warning">
+
+    <strong>Student profile not available.</strong>
+
+    <p class="mb-0 mt-2">
+        Your login account exists, but no student profile
+        is linked to this account yet.
+    </p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+
+<!-- ================================= -->
+<!-- DASHBOARD AND CHATBOT JAVASCRIPT -->
+<!-- ================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // DASHBOARD NAVIGATION
+
+    const dashboardHome = document.getElementById("dashboardHome");
+    const detailView = document.getElementById("detailView");
+    const backButton = document.getElementById("backToDashboard");
+
+    const quickCards = document.querySelectorAll("[data-section]");
+    const detailSections = document.querySelectorAll(".detail-section");
+
+
+    // OPEN SELECTED SECTION
+
+    quickCards.forEach(function (card) {
+
+        card.addEventListener("click", function (event) {
+
+            event.preventDefault();
+
+            const sectionId = card.getAttribute("data-section");
+
+            detailSections.forEach(function (section) {
+                section.style.display = "none";
+            });
+
+            const selectedSection = document.getElementById(sectionId);
+
+            if (!selectedSection) {
+                return;
+            }
+
+            dashboardHome.style.display = "none";
+            detailView.style.display = "block";
+
+            selectedSection.style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    });
+
+
+    // BACK TO DASHBOARD
+
+    if (backButton) {
+
+        backButton.addEventListener("click", function () {
+
+            detailView.style.display = "none";
+            dashboardHome.style.display = "block";
+
+            detailSections.forEach(function (section) {
+                section.style.display = "none";
+            });
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    }
+
+
+    // CHATBOT ELEMENTS
+
+    const chatToggle = document.getElementById("chatToggle");
+    const chatPanel = document.getElementById("chatPanel");
+    const closeChat = document.getElementById("closeChat");
+
+    const chatInput = document.getElementById("chatInput");
+    const sendButton = document.getElementById("sendChatButton");
+
+    const chatMessages = document.getElementById("chatMessages");
+    const chatLoading = document.getElementById("chatLoading");
+
+
+    if (!chatToggle || !chatPanel) {
+        return;
+    }
+
+    const chatbotURL = "{{ url_for('chatbot.ask_chatbot') }}";
+
+
+    // OPEN CHATBOT
+
+    chatToggle.addEventListener("click", function () {
+
+        chatPanel.style.display = "block";
+
+        chatInput.focus();
+
+    });
+
+
+    // CLOSE CHATBOT
+
+    closeChat.addEventListener("click", function () {
+
+        chatPanel.style.display = "none";
+
+    });
+
+
+    // ADD MESSAGE
+
+    function addMessage(sender, message, color) {
+
+        const messageBox = document.createElement("div");
+
+        messageBox.className = "chat-message";
+
+        const heading = document.createElement("strong");
+
+        heading.className = color;
+        heading.textContent = sender;
+
+        const content = document.createElement("div");
+
+        content.className = "mt-1";
+        content.style.whiteSpace = "pre-wrap";
+        content.textContent = message;
+
+        messageBox.appendChild(heading);
+        messageBox.appendChild(content);
+
+        chatMessages.appendChild(messageBox);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    }
+
+
+    // SEND MESSAGE
+
+    async function sendMessage() {
+
+        const message = chatInput.value.trim();
+
+        if (!message || sendButton.disabled) {
+            return;
+        }
+
+        addMessage("You", message, "text-success");
+
+        chatInput.value = "";
+
+        chatInput.disabled = true;
+        sendButton.disabled = true;
+
+        chatLoading.style.display = "block";
+
+
+        try {
+
+            const response = await fetch(chatbotURL, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    message: message
+                })
+
+            });
+
+
+            const data = await response.json();
+
+
+            if (!response.ok || !data.success) {
+
+                addMessage(
+                    "AI Assistant",
+                    data.answer || "Unable to process your question.",
+                    "text-danger"
+                );
+
+            } else {
+
+                addMessage(
+                    "AI Assistant",
+                    data.answer,
+                    "text-primary"
+                );
+
+            }
+
+
+        } catch (error) {
+
+            addMessage(
+                "AI Assistant",
+                "Unable to connect to the chatbot. Please check whether Ollama is running.",
+                "text-danger"
+            );
+
+        } finally {
+
+            chatInput.disabled = false;
+            sendButton.disabled = false;
+
+            chatLoading.style.display = "none";
+
+            chatInput.focus();
+
+        }
+
+    }
+
+
+    // SEND BUTTON
+
+    sendButton.addEventListener("click", sendMessage);
+
+
+    // ENTER KEY
+
+    chatInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

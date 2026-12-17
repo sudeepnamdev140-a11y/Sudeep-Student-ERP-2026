@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Examination
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Edit Examination</h2>
+
+    <a
+        href="{{ url_for('examination.view_examination', id=exam.id) }}"
+        class="btn btn-secondary">
+        ← Back to Examination
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Student
+                </label>
+
+                <select
+                    name="student_id"
+                    class="form-select"
+                    required>
+
+                    {% for student in students %}
+
+                    <option
+                        value="{{ student.id }}"
+                        {% if student.id|string == exam.student_id|string %}
+                        selected
+                        {% endif %}>
+
+                        {{ student.name }}
+                        ({{ student.student_id }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Subject
+                </label>
+
+                <input
+                    type="text"
+                    name="subject"
+                    class="form-control"
+                    value="{{ exam.subject }}"
+                    required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Semester
+                </label>
+
+                <input
+                    type="number"
+                    name="semester"
+                    class="form-control"
+                    min="1"
+                    max="8"
+                    value="{{ exam.semester }}"
+                    required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Marks Obtained
+                </label>
+
+                <input
+                    type="number"
+                    name="marks"
+                    class="form-control"
+                    min="0"
+                    step="0.01"
+                    value="{{ exam.marks }}"
+                    required>
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Maximum Marks
+                </label>
+
+                <input
+                    type="number"
+                    name="max_marks"
+                    class="form-control"
+                    min="1"
+                    step="0.01"
+                    value="{{ exam.max_marks }}"
+                    required>
+
+            </div>
+
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+                    Update Examination
+                </button>
+
+                <a
+                    href="{{ url_for('examination.view_examination', id=exam.id) }}"
+                    class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}
+Students
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Students</h2>
+
+    <div>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-secondary me-2">
+
+            ← Back to Dashboard
+
+        </a>
+
+        <a
+            href="{{ url_for('student.add_student') }}"
+            class="btn btn-primary">
+
+            Add Student
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form
+            method="GET"
+            action="{{ url_for('student.list_students') }}"
+            class="row g-2">
+
+            <div class="col-md-10">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search by Student ID, Name or Email"
+                    value="{{ search or '' }}">
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% if search %}
+
+<div class="mb-3">
+
+    <strong>
+
+        Search results for:
+        "{{ search }}"
+
+    </strong>
+
+    <a
+        href="{{ url_for('student.list_students') }}"
+        class="btn btn-sm btn-secondary ms-2">
+
+        Clear Search
+
+    </a>
+
+</div>
+
+{% endif %}
+
+
+{% if students %}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-primary">
+
+            <tr>
+
+                <th>Student ID</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Phone</th>
+
+                <th>Gender</th>
+
+                <th>Semester</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>
+                    {{ student.student_id }}
+                </td>
+
+                <td>
+                    {{ student.name }}
+                </td>
+
+                <td>
+                    {{ student.email }}
+                </td>
+
+                <td>
+                    {{ student.phone }}
+                </td>
+
+                <td>
+                    {{ student.gender }}
+                </td>
+
+                <td>
+                    {{ student.semester }}
+                </td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('student.view_student', id=student.id) }}"
+                        class="btn btn-info btn-sm">
+
+                        View
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('student.edit_student', id=student.id) }}"
+                        class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('student.delete_student', id=student.id) }}"
+                        style="display:inline;">
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger btn-sm delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+{% else %}
+
+<div class="alert alert-info">
+
+    {% if search %}
+
+        No students found for "{{ search }}".
+
+    {% else %}
+
+        No students found.
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

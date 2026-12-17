@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-3">
+
+        <a href="{{ url_for('student.dashboard') }}"
+           class="btn btn-outline-primary">
+            ← Back to Student Dashboard
+        </a>
+
+        <a href="{{ url_for('scholarship.student_scholarships') }}"
+           class="btn btn-outline-secondary">
+            Back to Scholarship Dashboard
+        </a>
+
+    </div>
+
+    <h2>My Scholarship Applications</h2>
+
+    <div class="card shadow-sm mt-3">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+                        <th>Scholarship</th>
+                        <th>Applied Date</th>
+                        <th>Proof</th>
+                        <th>Status</th>
+                        <th>Discount</th>
+                        <th>Admin Remarks</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for application in applications %}
+
+                    <tr>
+
+                        <td>{{ application.scholarship.name }}</td>
+
+                        <td>
+                            {{ application.applied_at.strftime('%d-%m-%Y') }}
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for(
+                                'static',
+                                filename='uploads/scholarship_proofs/' + application.proof_file
+                            ) }}"
+                               target="_blank">
+                                View Proof
+                            </a>
+
+                        </td>
+
+                        <td>
+
+                            {% if application.status == 'Approved' %}
+
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                            {% elif application.status == 'Rejected' %}
+
+                                <span class="badge bg-danger">
+                                    Rejected
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ application.discount_percentage }}%
+                        </td>
+
+                        <td>
+                            {{ application.admin_remarks or 'Not available' }}
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="6" class="text-center">
+                            You have not applied for any scholarship yet.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

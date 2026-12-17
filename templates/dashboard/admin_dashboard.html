@@ -1,0 +1,1254 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+.admin-portal {
+    color: #263247;
+    padding: 20px 0 70px;
+}
+
+.admin-portal .welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #172554, #3158a5, #537bd0);
+    color: white;
+    border-radius: 22px;
+    padding: 38px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 30px rgba(35, 65, 130, 0.18);
+}
+
+.admin-portal .welcome-banner::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 35px solid rgba(255,255,255,0.09);
+    border-radius: 50%;
+    right: 45px;
+    top: -100px;
+}
+
+.admin-portal .welcome-banner h2 {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.admin-portal .welcome-banner p {
+    color: rgba(255,255,255,0.85);
+}
+
+.admin-portal .welcome-tag {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.admin-portal .portal-heading {
+    font-weight: 800;
+    color: #243b73;
+    margin-bottom: 6px;
+}
+
+.admin-portal .portal-subheading {
+    color: #78849a;
+    margin-bottom: 22px;
+}
+
+.admin-portal .quick-card {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    text-decoration: none;
+    color: #263247;
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 17px;
+    padding: 22px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(30,50,90,0.05);
+    cursor: pointer;
+}
+
+.admin-portal .quick-card:hover {
+    transform: translateY(-6px);
+    border-color: #a9bce9;
+    box-shadow: 0 12px 25px rgba(35,65,130,0.12);
+    background: #f9fbff;
+}
+
+.admin-portal .quick-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.admin-portal .quick-card h5 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.admin-portal .quick-card p {
+    font-size: 13px;
+    color: #78849a;
+    margin-bottom: 12px;
+}
+
+.admin-portal .quick-card .explore {
+    color: #3158a5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-portal .section-card {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 17px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(30,50,90,0.05);
+}
+
+.admin-portal .section-heading {
+    color: #243b73;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.admin-portal .stat-card {
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    height: 100%;
+    color: white;
+    box-shadow: 0 4px 12px rgba(20,35,65,0.08);
+    transition: transform 0.2s;
+}
+
+.admin-portal .stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.admin-portal .stat-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 9px 0 0;
+}
+
+.admin-portal .stat-card small {
+    opacity: 0.9;
+}
+
+.admin-portal .report-box {
+    background: #f7f9fd;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    padding: 18px;
+    height: 100%;
+}
+
+.admin-portal .report-box strong {
+    color: #243b73;
+}
+
+.admin-portal .action-card {
+    background: #f8faff;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    padding: 17px;
+    height: 100%;
+}
+
+.admin-portal .action-card h6 {
+    font-weight: 800;
+    color: #243b73;
+}
+
+.admin-portal .action-card p {
+    color: #78849a;
+    font-size: 13px;
+    min-height: 38px;
+}
+
+.admin-portal .back-button {
+    border: none;
+    background: #eaf0ff;
+    color: #3158a5;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 10px 17px;
+    margin-bottom: 20px;
+    transition: 0.2s;
+}
+
+.admin-portal .back-button:hover {
+    background: #3158a5;
+    color: white;
+}
+
+.admin-portal .portal-view {
+    display: none;
+    animation: portalFade 0.35s ease;
+}
+
+.admin-portal .portal-view.active {
+    display: block;
+}
+
+.admin-portal #homeView {
+    display: block;
+    animation: portalFade 0.35s ease;
+}
+
+.admin-portal #homeView.hidden {
+    display: none;
+}
+
+.admin-portal .table {
+    vertical-align: middle;
+}
+
+.admin-portal .table thead th {
+    white-space: nowrap;
+}
+
+.admin-portal .empty-note {
+    background: #f7f9fd;
+    padding: 16px;
+    border-radius: 10px;
+    color: #78849a;
+}
+
+@keyframes portalFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-portal .welcome-banner {
+        padding: 25px;
+    }
+
+    .admin-portal .welcome-banner h2 {
+        font-size: 23px;
+    }
+
+    .admin-portal .section-card {
+        padding: 16px;
+    }
+
+    .admin-portal .quick-card {
+        padding: 16px;
+    }
+}
+</style>
+
+
+<div class="admin-portal">
+
+    <!-- ===================================== -->
+    <!-- HOME VIEW -->
+    <!-- ===================================== -->
+
+    <div id="homeView">
+
+        <div class="welcome-banner">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <div class="welcome-tag mb-3">
+                        YOUR CAMPUS. YOUR CONTROL.
+                    </div>
+
+                    <h2>Welcome, Administrator! 👋</h2>
+
+                    <p class="mb-3">
+                        Manage your institution smarter.
+                        Monitor academics, administration and campus activities
+                        from one place.
+                    </p>
+
+                    <strong>
+                        Learn • Manage • Monitor • Achieve
+                    </strong>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-4 mt-md-0">
+
+                    <div style="font-size:65px;">
+                        🏛️
+                    </div>
+
+                    <span class="badge bg-light text-primary p-2 fs-6">
+                        Administrator Portal
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+
+            <div>
+                <h4 class="portal-heading">🚀 Quick Access</h4>
+
+                <p class="portal-subheading">
+                    Select a module to explore its information and manage activities.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="statistics">
+
+                    <div class="quick-icon" style="background:#e8efff;">
+                        📊
+                    </div>
+
+                    <h5>Dashboard Statistics</h5>
+
+                    <p>Monitor students, faculty, fees and campus records.</p>
+
+                    <span class="explore">Explore Statistics →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="reports">
+
+                    <div class="quick-icon" style="background:#e5f7ed;">
+                        📈
+                    </div>
+
+                    <h5>Academic & Financial Reports</h5>
+
+                    <p>View fee, attendance and examination reports.</p>
+
+                    <span class="explore">Explore Reports →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="students">
+
+                    <div class="quick-icon" style="background:#fff0e5;">
+                        🎓
+                    </div>
+
+                    <h5>Student Management</h5>
+
+                    <p>Manage student records and admissions.</p>
+
+                    <span class="explore">Manage Students →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="finance">
+
+                    <div class="quick-icon" style="background:#e5f7fa;">
+                        💳
+                    </div>
+
+                    <h5>Fee Management</h5>
+
+                    <p>Manage fee records and student payments.</p>
+
+                    <span class="explore">Manage Fees →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="academics">
+
+                    <div class="quick-icon" style="background:#f0eaff;">
+                        📚
+                    </div>
+
+                    <h5>Academic Management</h5>
+
+                    <p>Manage courses, attendance and examinations.</p>
+
+                    <span class="explore">Manage Academics →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="faculty">
+
+                    <div class="quick-icon" style="background:#ffeaf0;">
+                        👨‍🏫
+                    </div>
+
+                    <h5>Faculty Management</h5>
+
+                    <p>Access faculty and timetable management.</p>
+
+                    <span class="explore">Manage Faculty →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="campus">
+
+                    <div class="quick-icon" style="background:#fff5d9;">
+                        🏠
+                    </div>
+
+                    <h5>Campus Management</h5>
+
+                    <p>Manage hostel rooms and student allocation.</p>
+
+                    <span class="explore">Explore Campus →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="career">
+
+                    <div class="quick-icon" style="background:#e8f3ff;">
+                        💼
+                    </div>
+
+                    <h5>Career & Scholarships</h5>
+
+                    <p>Manage placements and scholarship opportunities.</p>
+
+                    <span class="explore">Explore Opportunities →</span>
+
+                </button>
+            </div>
+
+
+            <div class="col-6 col-md-4 col-xl-3">
+                <button type="button" class="quick-card"
+                        data-section="complaints">
+
+                    <div class="quick-icon" style="background:#ffe9e9;">
+                        📢
+                    </div>
+
+                    <h5>Complaint Management</h5>
+
+                    <p>Review student complaints and applications.</p>
+
+                    <span class="explore">Manage Complaints →</span>
+
+                </button>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4 text-muted small">
+            ✨ One portal. Complete institutional management.
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- DASHBOARD STATISTICS -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="statistics">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">📊 Dashboard Statistics</h4>
+
+            <p class="text-muted">
+                Overview of important institutional records.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card bg-primary">
+                        <small>Total Students</small>
+                        <h3>{{ student_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card bg-success">
+                        <small>Total Admissions</small>
+                        <h3>{{ admission_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card bg-info">
+                        <small>Fee Records</small>
+                        <h3>{{ fee_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card bg-warning text-dark">
+                        <small>Pending Fees</small>
+                        <h3>{{ pending_fee_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card bg-secondary">
+                        <small>Attendance Records</small>
+                        <h3>{{ attendance_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card bg-dark">
+                        <small>Examinations</small>
+                        <h3>{{ examination_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card" style="background:#3158a5;">
+                        <small>Hostel Rooms</small>
+                        <h3>{{ hostel_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card" style="background:#16876b;">
+                        <small>Allocated Rooms</small>
+                        <h3>{{ allocated_student_count }}</h3>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="stat-card" style="background:#6950a1;">
+                        <small>Total Faculty</small>
+                        <h3>{{ faculty_count }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- ACADEMIC AND FINANCIAL REPORTS -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="reports">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">
+                📈 Academic and Financial Reports
+            </h4>
+
+            <div class="accordion" id="reportAccordion">
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#feeSummary">
+
+                            💰 Fee Summary
+
+                        </button>
+
+                    </h2>
+
+                    <div id="feeSummary"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#reportAccordion">
+
+                        <div class="accordion-body">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <div class="report-box">
+                                        <strong>Total Fee Amount</strong>
+                                        <h4 class="text-primary mt-2">
+                                            ₹{{ total_fee_amount }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="report-box">
+                                        <strong>Total Paid Amount</strong>
+                                        <h4 class="text-success mt-2">
+                                            ₹{{ total_paid_amount }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="report-box">
+                                        <strong>Pending Fee Amount</strong>
+                                        <h4 class="text-danger mt-2">
+                                            ₹{{ pending_fee_amount }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#attendanceSummary">
+
+                            📊 Attendance Summary
+
+                        </button>
+
+                    </h2>
+
+                    <div id="attendanceSummary"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#reportAccordion">
+
+                        <div class="accordion-body">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Total Attendance Records</strong>
+                                        <h4 class="mt-2">
+                                            {{ total_attendance_records }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Present</strong>
+                                        <h4 class="text-success mt-2">
+                                            {{ present_count }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Absent</strong>
+                                        <h4 class="text-danger mt-2">
+                                            {{ absent_count }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Attendance Percentage</strong>
+                                        <h4 class="text-primary mt-2">
+                                            {{ "%.2f"|format(overall_attendance_percentage) }}%
+                                        </h4>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#examSummary">
+
+                            📝 Examination Performance
+
+                        </button>
+
+                    </h2>
+
+                    <div id="examSummary"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#reportAccordion">
+
+                        <div class="accordion-body">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Total Examination Records</strong>
+                                        <h4 class="mt-2">
+                                            {{ total_examination_records }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Average Percentage</strong>
+                                        <h4 class="text-primary mt-2">
+                                            {{ "%.2f"|format(average_examination_percentage) }}%
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Highest Marks</strong>
+                                        <h4 class="text-success mt-2">
+                                            {{ highest_marks }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="report-box">
+                                        <strong>Lowest Marks</strong>
+                                        <h4 class="text-danger mt-2">
+                                            {{ lowest_marks }}
+                                        </h4>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+
+                        <button class="accordion-button collapsed"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#studentPerformance">
+
+                            🎓 Student-wise Academic Performance
+
+                        </button>
+
+                    </h2>
+
+                    <div id="studentPerformance"
+                         class="accordion-collapse collapse"
+                         data-bs-parent="#reportAccordion">
+
+                        <div class="accordion-body">
+
+                            <div class="table-responsive">
+
+                                <table class="table table-bordered table-striped">
+
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Student Name</th>
+                                            <th>Total Exams</th>
+                                            <th>Average Percentage</th>
+                                            <th>Highest Marks</th>
+                                            <th>Grade</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        {% for student in student_performance %}
+
+                                        <tr>
+                                            <td>{{ student.student_id }}</td>
+                                            <td>{{ student.student_name }}</td>
+                                            <td>{{ student.total_exams }}</td>
+                                            <td>{{ "%.2f"|format(student.average_percentage) }}%</td>
+                                            <td>{{ student.highest_marks }}</td>
+                                            <td>{{ student.grade }}</td>
+                                        </tr>
+
+                                        {% else %}
+
+                                        <tr>
+                                            <td colspan="6" class="text-center">
+                                                No student performance records found.
+                                            </td>
+                                        </tr>
+
+                                        {% endfor %}
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- STUDENT MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="students">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">🎓 Student Management</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>👤 Add Student</h6>
+                        <p>Create a new student record in the system.</p>
+                        <a href="{{ url_for('student.add_student') }}"
+                           class="btn btn-primary btn-sm">
+                            Add Student
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>📋 Admission Management</h6>
+                        <p>Register and manage student admissions.</p>
+                        <a href="{{ url_for('admission.add_admission') }}"
+                           class="btn btn-success btn-sm">
+                            Add Admission
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- FINANCE MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="finance">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">💳 Fee Management</h4>
+
+            <div class="action-card">
+
+                <h6>💰 Add Fee Record</h6>
+
+                <p>
+                    Create and manage student fee records and payment information.
+                </p>
+
+                <a href="{{ url_for('fee.add_fee') }}"
+                   class="btn btn-primary btn-sm">
+                    Add Fee
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- ACADEMIC MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="academics">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">📚 Academic Management</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="action-card">
+                        <h6>📊 Attendance Management</h6>
+                        <p>Add and manage student attendance records.</p>
+                        <a href="{{ url_for('attendance.add_attendance') }}"
+                           class="btn btn-warning btn-sm">
+                            Add Attendance
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="action-card">
+                        <h6>📝 Examination Management</h6>
+                        <p>Add and manage examination records.</p>
+                        <a href="{{ url_for('examination.add_examination') }}"
+                           class="btn btn-dark btn-sm">
+                            Add Examination
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="action-card">
+                        <h6>📖 Course Management</h6>
+                        <p>View and manage available courses.</p>
+                        <a href="{{ url_for('course.list_courses') }}"
+                           class="btn btn-outline-dark btn-sm">
+                            Manage Courses
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- FACULTY MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="faculty">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">👨‍🏫 Faculty Management</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>👥 Faculty Management</h6>
+                        <p>View and manage faculty profiles.</p>
+                        <a href="{{ url_for('admin.faculty_list') }}"
+                           class="btn btn-info btn-sm">
+                            Manage Faculty
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>📅 Timetable Management</h6>
+                        <p>Manage academic timetables and schedules.</p>
+                        <a href="{{ url_for('timetable.list_timetables') }}"
+                           class="btn btn-primary btn-sm">
+                            Manage Timetable
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- CAMPUS MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="campus">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">🏠 Campus Management</h4>
+
+            <div class="action-card">
+
+                <h6>🏠 Hostel Room Management</h6>
+
+                <p>
+                    Add hostel rooms and manage room allocation.
+                </p>
+
+                <a href="{{ url_for('hostel.add_room') }}"
+                   class="btn btn-secondary btn-sm">
+                    Add Hostel Room
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- CAREER AND SCHOLARSHIP MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="career">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">💼 Career & Scholarships</h4>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>🏢 Placement Drive Management</h6>
+                        <p>Create and manage placement drives.</p>
+                        <a href="{{ url_for('placement.admin_drives') }}"
+                           class="btn btn-danger btn-sm">
+                            Manage Drives
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>🏆 Placement Results</h6>
+                        <p>Manage and publish placement results.</p>
+                        <a href="{{ url_for('placement.admin_results') }}"
+                           class="btn btn-outline-success btn-sm">
+                            Manage Results
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="action-card">
+                        <h6>🎓 Scholarship Management</h6>
+                        <p>Create and manage scholarship opportunities.</p>
+                        <a href="{{ url_for('scholarship.admin_scholarships') }}"
+                           class="btn btn-outline-primary btn-sm">
+                            Manage Scholarships
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================== -->
+    <!-- COMPLAINT MANAGEMENT -->
+    <!-- ===================================== -->
+
+    <div class="portal-view" id="complaints">
+
+        <button class="back-button" type="button" onclick="showHome()">
+            ← Back to Dashboard
+        </button>
+
+        <div class="section-card">
+
+            <h4 class="section-heading">📢 Complaint Management</h4>
+
+            <div class="action-card">
+
+                <h6>📋 Student Complaints & Applications</h6>
+
+                <p>
+                    Review student complaints, assign faculty and monitor responses.
+                </p>
+
+                <a href="{{ url_for('complaint.admin_complaints') }}"
+                   class="btn btn-outline-danger btn-sm">
+                    Manage Complaints
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================== -->
+<!-- DASHBOARD NAVIGATION JAVASCRIPT -->
+<!-- ===================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const homeView = document.getElementById("homeView");
+    const quickCards = document.querySelectorAll(".quick-card");
+    const portalViews = document.querySelectorAll(".portal-view");
+
+    window.showHome = function () {
+
+        homeView.classList.remove("hidden");
+
+        portalViews.forEach(function (view) {
+            view.classList.remove("active");
+        });
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    };
+
+
+    function showSection(sectionId) {
+
+        const selectedView = document.getElementById(sectionId);
+
+        if (!selectedView) {
+            return;
+        }
+
+        homeView.classList.add("hidden");
+
+        portalViews.forEach(function (view) {
+            view.classList.remove("active");
+        });
+
+        selectedView.classList.add("active");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    quickCards.forEach(function (card) {
+
+        card.addEventListener("click", function () {
+
+            const sectionId = card.getAttribute("data-section");
+
+            showSection(sectionId);
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

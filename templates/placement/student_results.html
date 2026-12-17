@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+My Placement Results
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Placement Results</h2>
+
+        <a href="{{ url_for('student.dashboard') }}"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if placements %}
+
+        {% for placement in placements %}
+
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">
+                    Congratulations! Placement Confirmed
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Company Name</strong>
+                        <p>{{ placement.drive.company_name }}</p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Job Role</strong>
+                        <p>{{ placement.drive.job_role }}</p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Package</strong>
+                        <p>{{ placement.drive.package or "Not specified" }}</p>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <strong>Selected On</strong>
+                        <p>
+                            {{ placement.selected_at.strftime("%d-%m-%Y %I:%M %p") }}
+                        </p>
+                    </div>
+
+                    <div class="col-md-12">
+
+                        <strong>Result Status</strong>
+                        <br>
+
+                        {% if placement.result_published %}
+
+                            <span class="badge bg-success">
+                                Final Result Published
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Selection Confirmed - Result Not Published Yet
+                            </span>
+
+                            <p class="text-muted mt-2">
+                                Your selection has been confirmed by Admin.
+                                Please wait until the final result is published.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="alert alert-info">
+
+            <h5>No Placement Result Available</h5>
+
+            <p class="mb-0">
+                You do not have a confirmed placement result yet.
+                You can continue applying for available placement drives.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('placement.student_drives') }}"
+           class="btn btn-primary">
+            View Available Drives
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

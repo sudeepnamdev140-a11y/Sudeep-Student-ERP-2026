@@ -1,0 +1,705 @@
+
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+.faculty-portal {
+    color: #263247;
+    padding-bottom: 60px;
+}
+
+.faculty-banner {
+    background: linear-gradient(120deg, #243b73, #4268b5);
+    color: white;
+    border-radius: 18px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(36, 59, 115, 0.18);
+}
+
+.faculty-banner h2 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.faculty-banner p {
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+.quick-heading {
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #263247;
+}
+
+.quick-card {
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    padding: 23px;
+    height: 100%;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.quick-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+    border-color: #4268b5;
+}
+
+.quick-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.quick-card h5 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.quick-card p {
+    color: #788397;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.quick-card .view-text {
+    color: #4268b5;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.portal-view {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.portal-view.active {
+    display: block;
+}
+
+.detail-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid #e8edf5;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.detail-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #243b73;
+    margin: 10px 0;
+}
+
+.back-button {
+    margin-bottom: 22px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .faculty-banner {
+        padding: 25px;
+    }
+
+    .quick-card {
+        padding: 18px;
+    }
+}
+</style>
+
+
+<div class="container mt-4 faculty-portal">
+
+    <!-- HOME DASHBOARD -->
+
+    <div id="homeView">
+
+        <div class="faculty-banner">
+
+            <h2>
+                Welcome, Faculty Member!
+            </h2>
+
+            <p>
+                Manage your academic activities, student records,
+                attendance, examinations and student support from one place.
+            </p>
+
+            <p class="mt-3">
+                <i class="bi bi-mortarboard-fill"></i>
+                Empowering students through education and guidance.
+            </p>
+
+        </div>
+
+
+        <h4 class="quick-heading">
+            <i class="bi bi-grid-fill me-2"></i>
+            Faculty Quick Access
+        </h4>
+
+
+        <div class="row g-4">
+
+            <!-- STUDENTS -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('studentsView')">
+
+                    <div class="quick-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+
+                    <h5>Student Records</h5>
+
+                    <p>
+                        View and manage student information.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('attendanceView')">
+
+                    <div class="quick-icon bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+
+                    <h5>Attendance</h5>
+
+                    <p>
+                        Manage and review student attendance records.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXAMINATIONS -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('examinationView')">
+
+                    <div class="quick-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+
+                    <h5>Examinations</h5>
+
+                    <p>
+                        View examination records and manage results.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEES -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('feesView')">
+
+                    <div class="quick-icon bg-info bg-opacity-10 text-info">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                    <h5>Fee Records</h5>
+
+                    <p>
+                        View student fee records.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PENDING FEES -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('pendingFeesView')">
+
+                    <div class="quick-icon bg-danger bg-opacity-10 text-danger">
+                        <i class="bi bi-exclamation-circle-fill"></i>
+                    </div>
+
+                    <h5>Pending Fees</h5>
+
+                    <p>
+                        Review pending fee records.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- HOSTEL -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('hostelView')">
+
+                    <div class="quick-icon bg-dark bg-opacity-10 text-dark">
+                        <i class="bi bi-building"></i>
+                    </div>
+
+                    <h5>Hostel Rooms</h5>
+
+                    <p>
+                        View hostel room information.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- TIMETABLE -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('timetableView')">
+
+                    <div class="quick-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-calendar-week"></i>
+                    </div>
+
+                    <h5>My Timetable</h5>
+
+                    <p>
+                        View your weekly class schedule.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- COMPLAINTS -->
+
+            <div class="col-md-4 col-sm-6">
+
+                <div class="quick-card"
+                     onclick="showSection('complaintsView')">
+
+                    <div class="quick-icon bg-danger bg-opacity-10 text-danger">
+                        <i class="bi bi-chat-square-text-fill"></i>
+                    </div>
+
+                    <h5>Student Complaints</h5>
+
+                    <p>
+                        View and respond to assigned student complaints.
+                    </p>
+
+                    <span class="view-text">
+                        View Details →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT RECORDS -->
+
+    <div id="studentsView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Student Records</h3>
+
+        <div class="detail-card">
+
+            <h5>Total Students</h5>
+
+            <div class="detail-number">
+                {{ student_count }}
+            </div>
+
+            <p class="text-muted">
+                Total students registered in the system.
+            </p>
+
+            <a href="/students/" class="btn btn-primary">
+                <i class="bi bi-people"></i>
+                View Students
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ATTENDANCE -->
+
+    <div id="attendanceView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Attendance Management</h3>
+
+        <div class="detail-card">
+
+            <h5>Attendance Records</h5>
+
+            <div class="detail-number">
+                {{ attendance_count }}
+            </div>
+
+            <p class="text-muted">
+                View and manage student attendance.
+            </p>
+
+            <a href="/attendance/" class="btn btn-success me-2 mb-2">
+                <i class="bi bi-eye"></i>
+                View Attendance
+            </a>
+
+            <a href="/attendance/add" class="btn btn-secondary mb-2">
+                <i class="bi bi-plus-circle"></i>
+                Add Attendance
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- EXAMINATIONS -->
+
+    <div id="examinationView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Examination Management</h3>
+
+        <div class="detail-card">
+
+            <h5>Examination Records</h5>
+
+            <div class="detail-number">
+                {{ examination_count }}
+            </div>
+
+            <p class="text-muted">
+                View and manage examination records.
+            </p>
+
+            <a href="/examinations/" class="btn btn-warning me-2 mb-2">
+                <i class="bi bi-eye"></i>
+                View Examinations
+            </a>
+
+            <a href="/examinations/add" class="btn btn-dark mb-2">
+                <i class="bi bi-plus-circle"></i>
+                Add Examination
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEE RECORDS -->
+
+    <div id="feesView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Fee Records</h3>
+
+        <div class="detail-card">
+
+            <h5>Total Fee Records</h5>
+
+            <div class="detail-number">
+                {{ fee_count }}
+            </div>
+
+            <p class="text-muted">
+                View student fee information.
+            </p>
+
+            <a href="/fees/" class="btn btn-info">
+                <i class="bi bi-eye"></i>
+                View Fee Records
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PENDING FEES -->
+
+    <div id="pendingFeesView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Pending Fees</h3>
+
+        <div class="detail-card">
+
+            <h5>Pending Fee Records</h5>
+
+            <div class="detail-number text-danger">
+                {{ pending_fee_count }}
+            </div>
+
+            <p class="text-muted">
+                Review pending fee records.
+            </p>
+
+            <a href="/fees/" class="btn btn-danger">
+                <i class="bi bi-eye"></i>
+                View Fees
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HOSTEL -->
+
+    <div id="hostelView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Hostel Information</h3>
+
+        <div class="detail-card">
+
+            <h5>Total Hostel Rooms</h5>
+
+            <div class="detail-number">
+                {{ hostel_count }}
+            </div>
+
+            <p class="text-muted">
+                View hostel room information.
+            </p>
+
+            <a href="/hostel/" class="btn btn-dark">
+                <i class="bi bi-building"></i>
+                View Hostel
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- TIMETABLE -->
+
+    <div id="timetableView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">My Timetable</h3>
+
+        <div class="detail-card">
+
+            <div class="quick-icon bg-primary bg-opacity-10 text-primary">
+                <i class="bi bi-calendar-week"></i>
+            </div>
+
+            <h5>Weekly Class Schedule</h5>
+
+            <p class="text-muted">
+                View your assigned weekly timetable and class schedule.
+            </p>
+
+            <a href="{{ url_for('timetable.my_timetable') }}"
+               class="btn btn-primary">
+                <i class="bi bi-calendar3"></i>
+                View My Timetable
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT COMPLAINTS -->
+
+    <div id="complaintsView" class="portal-view">
+
+        <button class="btn btn-outline-secondary back-button"
+                onclick="showHome()">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </button>
+
+        <h3 class="mb-4">Student Complaints</h3>
+
+        <div class="detail-card">
+
+            <div class="quick-icon bg-danger bg-opacity-10 text-danger">
+                <i class="bi bi-chat-square-text-fill"></i>
+            </div>
+
+            <h5>Manage Assigned Complaints</h5>
+
+            <p class="text-muted">
+                View complaints assigned to you and update their status
+                or provide responses to students.
+            </p>
+
+            <a href="{{ url_for('complaint.faculty_complaints') }}"
+               class="btn btn-danger">
+                <i class="bi bi-chat-dots"></i>
+                Manage Complaints
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function showSection(sectionId) {
+
+    document.getElementById("homeView").style.display = "none";
+
+    document.querySelectorAll(".portal-view").forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function showHome() {
+
+    document.querySelectorAll(".portal-view").forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById("homeView").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+{% endblock %}

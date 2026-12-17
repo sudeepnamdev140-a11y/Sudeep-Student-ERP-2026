@@ -1,0 +1,221 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Admin Complaint Management
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Student Complaints & Applications</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">All Student Complaints</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if complaints %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Category</th>
+                            <th>Subject</th>
+                            <th>Description</th>
+                            <th>Attachment</th>
+                            <th>Assigned Faculty</th>
+                            <th>Status</th>
+                            <th>Assign Faculty</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+
+                            <td>{{ complaint.id }}</td>
+
+                            <td>
+                                {% if complaint.student %}
+                                    {{ complaint.student.name }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+                            <td>{{ complaint.category }}</td>
+
+                            <td>{{ complaint.subject }}</td>
+
+                            <td>
+                                {{ complaint.description }}
+                            </td>
+
+                            <td>
+
+                                {% if complaint.attachment %}
+
+                                    <a href="{{ url_for('complaint.view_attachment', complaint_id=complaint.id) }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn btn-sm btn-outline-primary">
+                                        View Attachment
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No Attachment
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if complaint.faculty %}
+
+                                    {{ complaint.faculty.name }}
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        Not Assigned
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if complaint.status == "Resolved" %}
+
+                                    <span class="badge bg-success">
+                                        Resolved
+                                    </span>
+
+                                {% elif complaint.status == "Rejected" %}
+
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% elif complaint.status == "In Progress" %}
+
+                                    <span class="badge bg-info">
+                                        In Progress
+                                    </span>
+
+                                {% elif complaint.status == "Assigned" %}
+
+                                    <span class="badge bg-primary">
+                                        Assigned
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td style="min-width: 200px;">
+
+                                <form method="POST"
+                                      action="{{ url_for('complaint.assign_complaint', complaint_id=complaint.id) }}">
+
+                                    <div class="mb-2">
+
+                                        <select name="faculty_id"
+                                                class="form-select"
+                                                required>
+
+                                            <option value="">
+                                                Select Faculty
+                                            </option>
+
+                                            {% for faculty in faculties %}
+
+                                            <option value="{{ faculty.id }}"
+                                                {% if complaint.faculty_id == faculty.id %}selected{% endif %}>
+
+                                                {{ faculty.name }}
+
+                                            </option>
+
+                                            {% endfor %}
+
+                                        </select>
+
+                                    </div>
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm">
+                                        Assign Faculty
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-info mb-0">
+                    No student complaints or applications have been submitted yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

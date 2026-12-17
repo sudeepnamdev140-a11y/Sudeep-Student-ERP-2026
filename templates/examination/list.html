@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}
+Examination Records
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Examination Records</h2>
+
+    <div>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-secondary me-2">
+            ← Back to Dashboard
+        </a>
+
+        <a
+            href="{{ url_for('examination.add_examination') }}"
+            class="btn btn-primary">
+            Add Examination
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        {% if examinations %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Student</th>
+
+                        <th>Subject</th>
+
+                        <th>Semester</th>
+
+                        <th>Marks</th>
+
+                        <th>Maximum Marks</th>
+
+                        <th>Percentage</th>
+
+                        <th>Grade</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for exam in examinations %}
+
+                    <tr>
+
+                        <td>
+                            {{ exam.id }}
+                        </td>
+
+                        <td>
+
+                            {% if exam.student %}
+
+                                {{ exam.student.name }}
+
+                                <br>
+
+                                <small class="text-muted">
+                                    {{ exam.student.student_id }}
+                                </small>
+
+                            {% else %}
+
+                                N/A
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ exam.subject }}
+                        </td>
+
+                        <td>
+                            {{ exam.semester }}
+                        </td>
+
+                        <td>
+                            {{ exam.marks }}
+                        </td>
+
+                        <td>
+                            {{ exam.max_marks }}
+                        </td>
+
+                        <td>
+
+                            {% if exam.max_marks and exam.max_marks > 0 %}
+
+                                {{ "%.2f"|format(
+                                    (exam.marks / exam.max_marks) * 100
+                                ) }}%
+
+                            {% else %}
+
+                                0%
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% set percentage =
+                                ((exam.marks / exam.max_marks) * 100)
+                                if exam.max_marks and exam.max_marks > 0
+                                else 0
+                            %}
+
+                            {% if percentage >= 90 %}
+
+                                A+
+
+                            {% elif percentage >= 80 %}
+
+                                A
+
+                            {% elif percentage >= 70 %}
+
+                                B
+
+                            {% elif percentage >= 60 %}
+
+                                C
+
+                            {% elif percentage >= 50 %}
+
+                                D
+
+                            {% else %}
+
+                                F
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'examination.view_examination',
+                                    id=exam.id
+                                ) }}"
+                                class="btn btn-sm btn-info">
+                                View
+                            </a>
+
+                            <a
+                                href="{{ url_for(
+                                    'examination.edit_examination',
+                                    id=exam.id
+                                ) }}"
+                                class="btn btn-sm btn-warning">
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'examination.delete_examination',
+                                    id=exam.id
+                                ) }}"
+                                class="d-inline">
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm(
+                                        'Are you sure you want to delete this examination record?'
+                                    );">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-info">
+
+            No examination records found.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

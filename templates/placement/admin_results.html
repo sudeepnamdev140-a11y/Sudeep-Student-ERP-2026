@@ -1,0 +1,146 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Admin Placement Results
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Placement Results Management</h2>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-secondary">
+            Back to Admin Dashboard
+        </a>
+    </div>
+
+    <div class="alert alert-info">
+        Here Admin can view selected students and publish their final
+        placement results. Students can see results only after publication.
+    </div>
+
+    {% if placements %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-primary">
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Semester</th>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Package</th>
+                    <th>Selected On</th>
+                    <th>Result Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for placement in placements %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        {{ placement.student.name }}
+                    </td>
+
+                    <td>
+                        {{ placement.student.email }}
+                    </td>
+
+                    <td>
+                        {{ placement.student.semester }}
+                    </td>
+
+                    <td>
+                        {{ placement.drive.company_name }}
+                    </td>
+
+                    <td>
+                        {{ placement.drive.job_role }}
+                    </td>
+
+                    <td>
+                        {{ placement.drive.package or "Not specified" }}
+                    </td>
+
+                    <td>
+                        {{ placement.selected_at.strftime("%d-%m-%Y %I:%M %p") }}
+                    </td>
+
+                    <td>
+
+                        {% if placement.result_published %}
+
+                            <span class="badge bg-success">
+                                Published
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-warning text-dark">
+                                Not Published
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if placement.result_published %}
+
+                            <button class="btn btn-success btn-sm" disabled>
+                                Published
+                            </button>
+
+                        {% else %}
+
+                            <form method="POST"
+                                  action="{{ url_for('placement.publish_result', placement_id=placement.id) }}">
+
+                                <button type="submit"
+                                        class="btn btn-primary btn-sm"
+                                        onclick="return confirm('Are you sure you want to publish this placement result?')">
+                                    Publish Result
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-warning">
+        No students have been finally selected for placement yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

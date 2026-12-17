@@ -1,0 +1,173 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Submit Complaint / Application</h2>
+
+        <a href="{{ url_for('complaint.my_complaints') }}"
+           class="btn btn-secondary">
+            My Complaints
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Complaint Details</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST"
+                  enctype="multipart/form-data">
+
+                <!-- CATEGORY -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Complaint Category *
+                    </label>
+
+                    <select name="category"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Select Category
+                        </option>
+
+                        {% for category in categories %}
+
+                        <option value="{{ category }}">
+                            {{ category }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Subject *
+                    </label>
+
+                    <input type="text"
+                           name="subject"
+                           class="form-control"
+                           placeholder="Enter complaint subject"
+                           maxlength="200"
+                           required>
+
+                </div>
+
+
+                <!-- FACULTY -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Select Faculty (Optional)
+                    </label>
+
+                    <select name="faculty_id"
+                            class="form-select">
+
+                        <option value="">
+                            Select Faculty
+                        </option>
+
+                        {% for faculty in faculties %}
+
+                        <option value="{{ faculty.id }}">
+                            {{ faculty.name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <small class="text-muted">
+                        You can leave this blank. Admin can assign a faculty member later.
+                    </small>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Complaint Description *
+                    </label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Explain your complaint or application in detail..."
+                              required></textarea>
+
+                </div>
+
+
+                <!-- ATTACHMENT -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Upload Supporting Document (Optional)
+                    </label>
+
+                    <input type="file"
+                           name="attachment"
+                           class="form-control"
+                           accept=".pdf,.jpg,.jpeg,.png">
+
+                    <small class="text-muted">
+                        Allowed formats: PDF, JPG, JPEG, PNG.
+                        Maximum file size: 5 MB.
+                    </small>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Submit Complaint
+                    </button>
+
+                    <a href="{{ url_for('student.dashboard') }}"
+                       class="btn btn-secondary">
+                        Back to Dashboard
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

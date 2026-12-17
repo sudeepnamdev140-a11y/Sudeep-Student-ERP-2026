@@ -1,0 +1,226 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Placement Applicants</h2>
+
+        <a href="{{ url_for('placement.admin_drives') }}"
+           class="btn btn-secondary">
+            Back to Placement Drives
+        </a>
+
+    </div>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h4>{{ drive.company_name }}</h4>
+
+            <p><strong>Job Role:</strong> {{ drive.job_role }}</p>
+
+            <p><strong>Package:</strong>
+                {{ drive.package or 'Not specified' }}
+            </p>
+
+            <p><strong>Eligible Semesters:</strong>
+                {{ drive.eligible_semesters }}
+            </p>
+
+            <p><strong>Total Applicants:</strong>
+                {{ applications|length }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">Student Applications</h4>
+
+            {% if applications %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Semester</th>
+                            <th>Applied At</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                            <th>Final Selection</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for application in applications %}
+
+                        <tr>
+
+                            <td>{{ application.id }}</td>
+
+                            <td>
+                                {{ application.student.name }}
+                            </td>
+
+                            <td>
+                                {{ application.student.email }}
+                            </td>
+
+                            <td>
+                                {{ application.student.semester }}
+                            </td>
+
+                            <td>
+                                {{ application.applied_at.strftime('%d-%m-%Y %I:%M %p') }}
+                            </td>
+
+                            <td>
+
+                                {% if application.status == 'Applied' %}
+
+                                    <span class="badge bg-primary">
+                                        Applied
+                                    </span>
+
+                                {% elif application.status == 'Shortlisted' %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Shortlisted
+                                    </span>
+
+                                {% elif application.status == 'Rejected' %}
+
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% elif application.status == 'Selected' %}
+
+                                    <span class="badge bg-success">
+                                        Selected
+                                    </span>
+
+                                {% elif application.status == 'Blocked' %}
+
+                                    <span class="badge bg-secondary">
+                                        Blocked
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if application.status in ['Applied', 'Shortlisted'] %}
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'placement.update_application_status',
+                                          application_id=application.id
+                                      ) }}">
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2">
+
+                                        <option value="Shortlisted">
+                                            Shortlisted
+                                        </option>
+
+                                        <option value="Rejected">
+                                            Rejected
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-warning btn-sm">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No action
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if application.status in ['Applied', 'Shortlisted'] %}
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'placement.select_student',
+                                          application_id=application.id
+                                      ) }}">
+
+                                    <button type="submit"
+                                            class="btn btn-success btn-sm"
+                                            onclick="return confirm('Are you sure you want to finally select this student?');">
+
+                                        Select Student
+
+                                    </button>
+
+                                </form>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No action
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-info">
+
+                    No students have applied for this placement drive yet.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

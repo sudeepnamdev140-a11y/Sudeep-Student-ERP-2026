@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attendance Records
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Attendance Records</h2>
+
+    <div>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-secondary me-2">
+
+            ← Back to Dashboard
+
+        </a>
+
+        <a
+            href="{{ url_for('attendance.add_attendance') }}"
+            class="btn btn-primary">
+
+            Add Attendance
+
+        </a>
+
+    </div>
+
+</div>
+
+{% if attendance %}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-primary">
+
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for record in attendance %}
+
+            <tr>
+
+                <td>
+                    {{ record.student.student_id }}
+                </td>
+
+                <td>
+                    {{ record.student.name }}
+                </td>
+
+                <td>
+                    {{ record.date }}
+                </td>
+
+                <td>
+
+                    {% if record.status == "Present" %}
+
+                    <span class="badge bg-success">
+                        Present
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-danger">
+                        Absent
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+                    {{ record.remarks or "-" }}
+                </td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('attendance.view_attendance', id=record.id) }}"
+                        class="btn btn-info btn-sm">
+
+                        View
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('attendance.edit_attendance', id=record.id) }}"
+                        class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('attendance.delete_attendance', id=record.id) }}"
+                        style="display:inline;">
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger btn-sm delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+    No attendance records found.
+</div>
+
+{% endif %}
+
+{% endblock %}

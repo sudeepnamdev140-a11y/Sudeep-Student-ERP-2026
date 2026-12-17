@@ -1,0 +1,190 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+My Complaints & Applications
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>My Complaints & Applications</h2>
+
+        <a href="{{ url_for('complaint.submit_complaint') }}"
+           class="btn btn-primary">
+            + Submit New Complaint
+        </a>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Complaint History</h5>
+        </div>
+
+        <div class="card-body">
+
+            {% if complaints %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Category</th>
+                            <th>Subject</th>
+                            <th>Assigned Faculty</th>
+                            <th>Attachment</th>
+                            <th>Status</th>
+                            <th>Faculty Response</th>
+                            <th>Submitted Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for complaint in complaints %}
+
+                        <tr>
+
+                            <td>{{ complaint.id }}</td>
+
+                            <td>{{ complaint.category }}</td>
+
+                            <td>{{ complaint.subject }}</td>
+
+                            <td>
+                                {% if complaint.faculty %}
+                                    {{ complaint.faculty.name }}
+                                {% else %}
+                                    <span class="text-muted">
+                                        Not Assigned
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                {% if complaint.attachment %}
+
+                                    <a href="{{ url_for('complaint.view_attachment', complaint_id=complaint.id) }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn btn-sm btn-outline-primary">
+                                        View Attachment
+                                    </a>
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No Attachment
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if complaint.status == "Resolved" %}
+
+                                    <span class="badge bg-success">
+                                        Resolved
+                                    </span>
+
+                                {% elif complaint.status == "Rejected" %}
+
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% elif complaint.status == "In Progress" %}
+
+                                    <span class="badge bg-info">
+                                        In Progress
+                                    </span>
+
+                                {% elif complaint.status == "Assigned" %}
+
+                                    <span class="badge bg-primary">
+                                        Assigned
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {% if complaint.faculty_response %}
+                                    {{ complaint.faculty_response }}
+                                {% else %}
+                                    <span class="text-muted">
+                                        No response yet
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if complaint.created_at %}
+                                    {{ complaint.created_at.strftime('%d-%m-%Y %I:%M %p') }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-info mb-0">
+                    You have not submitted any complaints or applications yet.
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        <a href="{{ url_for('student.dashboard') }}"
+           class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

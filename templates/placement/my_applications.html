@@ -1,0 +1,116 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+My Placement Applications
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>My Placement Applications</h2>
+
+        <a href="{{ url_for('student.dashboard') }}"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if applications %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-primary">
+                <tr>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Package</th>
+                    <th>Applied On</th>
+                    <th>Application Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for application in applications %}
+
+                <tr>
+
+                    <td>
+                        {{ application.drive.company_name }}
+                    </td>
+
+                    <td>
+                        {{ application.drive.job_role }}
+                    </td>
+
+                    <td>
+                        {{ application.drive.package or "Not specified" }}
+                    </td>
+
+                    <td>
+                        {{ application.applied_at.strftime("%d-%m-%Y %I:%M %p") }}
+                    </td>
+
+                    <td>
+
+                        {% if application.status == "Selected" %}
+                            <span class="badge bg-success">
+                                Selected
+                            </span>
+
+                        {% elif application.status == "Shortlisted" %}
+                            <span class="badge bg-primary">
+                                Shortlisted
+                            </span>
+
+                        {% elif application.status == "Rejected" %}
+                            <span class="badge bg-danger">
+                                Rejected
+                            </span>
+
+                        {% elif application.status == "Blocked" %}
+                            <span class="badge bg-dark">
+                                Blocked
+                            </span>
+
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                {{ application.status }}
+                            </span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        You have not applied for any placement drive yet.
+
+        <br><br>
+
+        <a href="{{ url_for('placement.student_drives') }}"
+           class="btn btn-primary">
+            Explore Placement Drives
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

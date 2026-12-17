@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Scholarship Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- BACK BUTTON -->
+
+    <div class="mb-3">
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-outline-primary">
+            ← Back to Admin Dashboard
+        </a>
+    </div>
+
+    <h2 class="mb-4">Admin Scholarship Dashboard</h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm p-3">
+                <h6>Total Applications</h6>
+                <h2>{{ total_applications }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm p-3">
+                <h6>Pending</h6>
+                <h2>{{ pending }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm p-3">
+                <h6>Approved</h6>
+                <h2>{{ approved }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm p-3">
+                <h6>Rejected</h6>
+                <h2>{{ rejected }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <h4>Scholarships</h4>
+
+        <a href="{{ url_for('scholarship.add_scholarship') }}"
+           class="btn btn-primary">
+            Add Scholarship
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover mb-0">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Scholarship Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Applicants</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for scholarship in scholarships %}
+
+                    <tr>
+
+                        <td>{{ scholarship.id }}</td>
+
+                        <td>{{ scholarship.name }}</td>
+
+                        <td>{{ scholarship.description or 'N/A' }}</td>
+
+                        <td>
+                            {% if scholarship.status == 'Open' %}
+                                <span class="badge bg-success">Open</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Closed</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ scholarship.applications|length }}</td>
+
+                        <td>
+
+                            <a href="{{ url_for(
+                                'scholarship.view_applicants',
+                                scholarship_id=scholarship.id
+                            ) }}"
+                               class="btn btn-sm btn-info">
+                                View Applicants
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for(
+                                      'scholarship.update_scholarship_status',
+                                      scholarship_id=scholarship.id
+                                  ) }}"
+                                  class="mt-2">
+
+                                {% if scholarship.status == 'Open' %}
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="Closed">
+
+                                    <button class="btn btn-sm btn-danger">
+                                        Close
+                                    </button>
+
+                                {% else %}
+
+                                    <input type="hidden"
+                                           name="status"
+                                           value="Open">
+
+                                    <button class="btn btn-sm btn-success">
+                                        Open
+                                    </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            No scholarships created yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

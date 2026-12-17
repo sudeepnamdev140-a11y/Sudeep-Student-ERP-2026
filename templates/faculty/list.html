@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Faculty Management{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Faculty Management</h2>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Faculty Members</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-info">
+                Total Faculty Members: <strong>{{ faculties|length }}</strong>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Faculty Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Subject</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for faculty in faculties %}
+
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ faculty.name }}</td>
+                            <td>{{ faculty.user.username }}</td>
+                            <td>{{ faculty.email }}</td>
+                            <td>{{ faculty.phone }}</td>
+                            <td>{{ faculty.department.name }}</td>
+                            <td>{{ faculty.subject }}</td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="text-center">
+                                No faculty members found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Hostel Room
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Edit Hostel Room
+    </h2>
+
+    <a
+        href="{{ url_for('hostel.view_room', id=room.id) }}"
+        class="btn btn-secondary">
+
+        ← Back to Hostel
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+
+            <!-- Room Number -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Room Number
+                </label>
+
+                <input
+                    type="text"
+                    name="room_number"
+                    class="form-control"
+                    value="{{ room.room_number }}"
+                    required>
+
+            </div>
+
+
+            <!-- Block -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Block
+                </label>
+
+                <input
+                    type="text"
+                    name="block"
+                    class="form-control"
+                    value="{{ room.block }}"
+                    required>
+
+            </div>
+
+
+            <!-- Capacity -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Room Capacity
+                </label>
+
+                <input
+                    type="number"
+                    name="capacity"
+                    class="form-control"
+                    min="1"
+                    value="{{ room.capacity }}"
+                    required>
+
+            </div>
+
+
+            <!-- Student -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Student Name
+                </label>
+
+                <select
+                    name="student_id"
+                    class="form-select">
+
+                    <option value="">
+                        No Student / Unallocated
+                    </option>
+
+                    {% for student in students %}
+
+                    <option
+                        value="{{ student.id }}"
+                        {% if room.student_id|string == student.id|string %}
+                        selected
+                        {% endif %}>
+
+                        {{ student.name }}
+                        ({{ student.student_id }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <div class="form-text">
+                    Select a student to allocate this room.
+                    Select "No Student / Unallocated" to remove the allocation.
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Update Hostel Room
+
+            </button>
+
+
+            <a
+                href="{{ url_for('hostel.view_room', id=room.id) }}"
+                class="btn btn-secondary ms-2">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

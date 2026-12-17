@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add New Scholarship{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="mb-3">
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-outline-primary">
+            ← Back to Admin Dashboard
+        </a>
+
+        <a href="{{ url_for('scholarship.admin_scholarships') }}"
+           class="btn btn-outline-secondary">
+            Back to Scholarship Dashboard
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+            <h4>Add New Scholarship</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Scholarship Name
+                    </label>
+
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Eligibility Criteria
+                    </label>
+
+                    <textarea name="eligibility_criteria"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter eligibility requirements"></textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Scholarship
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

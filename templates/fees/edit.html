@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block title %}
+Edit Fee
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Edit Fee</h2>
+
+    <a
+        href="{{ url_for('fee.view_fee', id=fee.id) }}"
+        class="btn btn-secondary">
+
+        ← Back to Fee
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <!-- Student -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Student
+                </label>
+
+                <select
+                    name="student_id"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        Select Student
+                    </option>
+
+                    {% for student in students %}
+
+                    <option
+                        value="{{ student.id }}"
+                        {% if fee.student_id == student.id %}
+                        selected
+                        {% endif %}>
+
+                        {{ student.student_id }}
+                        -
+                        {{ student.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- Fee Type -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Fee Type
+                </label>
+
+                <select
+                    name="fee_type"
+                    class="form-select"
+                    required>
+
+                    <option value="">
+                        Select Fee Type
+                    </option>
+
+                    <option
+                        value="Tuition Fee"
+                        {% if fee.fee_type == "Tuition Fee" %}
+                        selected
+                        {% endif %}>
+
+                        Tuition Fee
+
+                    </option>
+
+                    <option
+                        value="Exam Fee"
+                        {% if fee.fee_type == "Exam Fee" %}
+                        selected
+                        {% endif %}>
+
+                        Exam Fee
+
+                    </option>
+
+                    <option
+                        value="Hostel Fee"
+                        {% if fee.fee_type == "Hostel Fee" %}
+                        selected
+                        {% endif %}>
+
+                        Hostel Fee
+
+                    </option>
+
+                    <option
+                        value="Library Fee"
+                        {% if fee.fee_type == "Library Fee" %}
+                        selected
+                        {% endif %}>
+
+                        Library Fee
+
+                    </option>
+
+                    <option
+                        value="Other"
+                        {% if fee.fee_type == "Other" %}
+                        selected
+                        {% endif %}>
+
+                        Other
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Total Amount -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Total Amount
+                </label>
+
+                <input
+                    type="number"
+                    name="amount"
+                    class="form-control"
+                    step="0.01"
+                    min="0"
+                    value="{{ fee.amount }}"
+                    required>
+
+            </div>
+
+
+            <!-- Paid Amount -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Paid Amount
+                </label>
+
+                <input
+                    type="number"
+                    name="paid_amount"
+                    class="form-control"
+                    step="0.01"
+                    min="0"
+                    value="{{ fee.paid_amount }}"
+                    required>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Update Fee
+
+            </button>
+
+
+            <a
+                href="{{ url_for('fee.view_fee', id=fee.id) }}"
+                class="btn btn-secondary ms-2">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

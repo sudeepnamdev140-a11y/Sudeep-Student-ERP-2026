@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}
+Fee Records
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Fee Records</h2>
+
+    <div>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="btn btn-secondary me-2">
+
+            ← Back to Dashboard
+
+        </a>
+
+        <a
+            href="{{ url_for('fee.add_fee') }}"
+            class="btn btn-primary">
+
+            Add Fee
+
+        </a>
+
+    </div>
+
+</div>
+
+
+{% if fees %}
+
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+        <thead class="table-primary">
+
+            <tr>
+
+                <th>Student ID</th>
+
+                <th>Student Name</th>
+
+                <th>Fee Type</th>
+
+                <th>Total Amount</th>
+
+                <th>Paid Amount</th>
+
+                <th>Remaining</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for fee in fees %}
+
+            <tr>
+
+                <td>
+                    {{ fee.student.student_id }}
+                </td>
+
+                <td>
+                    {{ fee.student.name }}
+                </td>
+
+                <td>
+                    {{ fee.fee_type }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(fee.amount) }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(fee.paid_amount) }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(fee.amount - fee.paid_amount) }}
+                </td>
+
+                <td>
+
+                    {% if fee.status == "Paid" %}
+
+                    <span class="badge bg-success">
+                        Paid
+                    </span>
+
+                    {% else %}
+
+                    <span class="badge bg-warning text-dark">
+                        Pending
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('fee.view_fee', id=fee.id) }}"
+                        class="btn btn-info btn-sm">
+
+                        View
+
+                    </a>
+
+                    <a
+                        href="{{ url_for('fee.edit_fee', id=fee.id) }}"
+                        class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('fee.delete_fee', id=fee.id) }}"
+                        style="display:inline;">
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger btn-sm delete-btn">
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+{% else %}
+
+<div class="alert alert-info">
+
+    No fee records found.
+
+</div>
+
+{% endif %}
+
+{% endblock %}

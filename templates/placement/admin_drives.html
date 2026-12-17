@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>Placement Drive Management</h2>
+
+        <a href="{{ url_for('placement.add_drive') }}"
+           class="btn btn-primary">
+            + Add New Drive
+        </a>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            {% if drives %}
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Package</th>
+                            <th>Eligible Semesters</th>
+                            <th>Registration Start</th>
+                            <th>Deadline</th>
+                            <th>Applicants</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for drive in drives %}
+
+                        <tr>
+
+                            <td>{{ drive.id }}</td>
+
+                            <td>{{ drive.company_name }}</td>
+
+                            <td>{{ drive.job_role }}</td>
+
+                            <td>
+                                {{ drive.package or 'Not specified' }}
+                            </td>
+
+                            <td>
+                                {{ drive.eligible_semesters }}
+                            </td>
+
+                            <td>
+                                {{ drive.registration_start.strftime('%d-%m-%Y %I:%M %p') }}
+                            </td>
+
+                            <td>
+                                {{ drive.registration_deadline.strftime('%d-%m-%Y %I:%M %p') }}
+                            </td>
+
+                            <td>
+                                {{ drive.applications|length }}
+                            </td>
+
+                            <td>
+
+                                {% if drive.status == 'Open' %}
+
+                                    <span class="badge bg-success">
+                                        Open
+                                    </span>
+
+                                {% elif drive.status == 'Closed' %}
+
+                                    <span class="badge bg-secondary">
+                                        Closed
+                                    </span>
+
+                                {% elif drive.status == 'Cancelled' %}
+
+                                    <span class="badge bg-danger">
+                                        Cancelled
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <!-- UPDATE STATUS FORM -->
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for(
+                                          'placement.update_drive_status',
+                                          drive_id=drive.id
+                                      ) }}">
+
+                                    <select name="status"
+                                            class="form-select form-select-sm mb-2"
+                                            required>
+
+                                        <option value="Open"
+                                            {% if drive.status == 'Open' %}selected{% endif %}>
+                                            Open
+                                        </option>
+
+                                        <option value="Closed"
+                                            {% if drive.status == 'Closed' %}selected{% endif %}>
+                                            Closed
+                                        </option>
+
+                                        <option value="Cancelled"
+                                            {% if drive.status == 'Cancelled' %}selected{% endif %}>
+                                            Cancelled
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-warning btn-sm w-100">
+
+                                        Update
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                            <!-- APPLICANTS -->
+
+                            <td>
+
+                                <a href="{{ url_for(
+                                    'placement.view_applicants',
+                                    drive_id=drive.id
+                                ) }}"
+                                   class="btn btn-info btn-sm">
+
+                                    View Applicants
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <div class="alert alert-info">
+
+                    No placement drives have been created yet.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="mt-3">
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="btn btn-secondary">
+
+            Back to Admin Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

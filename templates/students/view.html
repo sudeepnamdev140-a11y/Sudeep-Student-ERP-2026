@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}
+Student Details
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Student Details</h2>
+
+    <a
+        href="{{ url_for('student.list_students') }}"
+        class="btn btn-secondary">
+
+        ← Back to Students
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            {{ student.name }}
+        </h4>
+
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Student ID:</strong>
+                <br>
+                {{ student.student_id }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Name:</strong>
+                <br>
+                {{ student.name }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Email:</strong>
+                <br>
+                {{ student.email }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Phone:</strong>
+                <br>
+                {{ student.phone or "Not provided" }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Gender:</strong>
+                <br>
+                {{ student.gender or "Not provided" }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Date of Birth:</strong>
+                <br>
+                {{ student.date_of_birth or "Not provided" }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Semester:</strong>
+                <br>
+                {{ student.semester or "Not provided" }}
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Department:</strong>
+                <br>
+
+                {% if student.department %}
+                    {{ student.department.name }}
+                {% else %}
+                    Not provided
+                {% endif %}
+
+            </div>
+
+
+            <div class="col-md-6 mb-3">
+                <strong>Course:</strong>
+                <br>
+
+                {% if student.course %}
+                    {{ student.course.name }}
+                {% else %}
+                    Not provided
+                {% endif %}
+
+            </div>
+
+
+            <div class="col-12 mb-3">
+
+                <strong>Address:</strong>
+                <br>
+
+                {{ student.address or "Not provided" }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

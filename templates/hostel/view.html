@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}
+Hostel Room Details
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        Hostel Room Details
+    </h2>
+
+    <a
+        href="{{ url_for('hostel.list_rooms') }}"
+        class="btn btn-secondary">
+
+        ← Back to Hostel
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h4 class="mb-4">
+            Room {{ room.room_number }}
+        </h4>
+
+
+        <div class="row">
+
+            <!-- Room Number -->
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Room Number:
+                </strong>
+
+                <br>
+
+                {{ room.room_number }}
+
+            </div>
+
+
+            <!-- Block -->
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Block:
+                </strong>
+
+                <br>
+
+                {{ room.block }}
+
+            </div>
+
+
+            <!-- Capacity -->
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Room Capacity:
+                </strong>
+
+                <br>
+
+                {{ room.capacity }}
+
+            </div>
+
+
+            <!-- Occupied -->
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Occupied Beds:
+                </strong>
+
+                <br>
+
+                {{ room.occupied }}
+
+            </div>
+
+
+            <!-- Available -->
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Available Beds:
+                </strong>
+
+                <br>
+
+                {{ room.capacity - room.occupied }}
+
+            </div>
+
+
+            <!-- Student Allocation -->
+
+            <div class="col-md-6 mb-3">
+
+                <strong>
+                    Allocated Student:
+                </strong>
+
+                <br>
+
+                {% if room.student %}
+
+                    <span class="text-success fw-bold">
+
+                        {{ room.student.name }}
+
+                    </span>
+
+                    <br>
+
+                    <small class="text-muted">
+
+                        Student ID:
+                        {{ room.student.student_id }}
+
+                    </small>
+
+                {% else %}
+
+                    <span class="text-muted">
+
+                        No student allocated
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- Buttons -->
+
+        <div class="mt-3">
+
+            <a
+                href="{{ url_for('hostel.edit_room', id=room.id) }}"
+                class="btn btn-warning">
+
+                Edit Room
+
+            </a>
+
+
+            <a
+                href="{{ url_for('hostel.list_rooms') }}"
+                class="btn btn-secondary ms-2">
+
+                ← Back to Hostel
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
